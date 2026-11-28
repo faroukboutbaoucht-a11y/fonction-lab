@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Un cours interactif de 2e année bac pour comprendre les dérivées, les tangentes et les variations.">
+  <title>Fonction Lab — Dérivation et variations</title>
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#accueil"><span class="brand-icon" aria-hidden="true">ƒ</span> Fonction<span class="brand-accent">Lab</span></a>
+      <nav aria-label="Navigation principale">
+        <a href="#cours">Cours</a><a href="#laboratoire">Labo</a><a href="#videos">Vidéos</a><a class="nav-quiz" href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+  <main id="contenu">
+    <section id="accueil" class="hero">
+      <div class="wrap hero-layout">
+        <div>
+          <p class="eyebrow"><span></span> Mathématiques · 2e année bac</p>
+          <h1>Dérivation<br>et <em>variations.</em></h1>
+          <p class="intro">Bouge un point sur la courbe, observe la pente de la tangente et découvre comment prévoir où une fonction monte ou descend.</p>
+          <div class="hero-actions"><a class="button primary" href="#cours">Commencer le cours</a><a class="button outline" href="#laboratoire">Ouvrir le labo</a></div>
+        </div>
+        <figure class="hero-figure">
+          <div class="figure-head"><span><i></i> COURBE ET TANGENTE</span><code>f(x) = x³ − 3x</code></div>
+          <canvas id="hero-graph" role="img" aria-label="Courbe de x cube moins 3x et tangente au point d’abscisse 1,5."></canvas>
+          <figcaption><span><i></i> Courbe de f</span><span><i></i> Tangente</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="cours" class="section wrap">
+      <p class="eyebrow">Le cours</p>
+      <h2>De la pente au tableau de variations</h2>
+      <p class="section-intro">On commence par la pente en un point, puis on utilise le signe de la dérivée pour étudier toute la courbe.</p>
+      <div class="lesson-grid">
+        <article class="card"><div class="symbol" aria-hidden="true">Δ</div><h3>Le nombre dérivé</h3><p>Entre les points d’abscisses <var>a</var> et <var>a + h</var>, la pente de la sécante vaut <strong>[f(a + h) − f(a)] / h</strong>. Si ce quotient tend vers un nombre réel quand <var>h</var> tend vers 0, cette limite est le nombre dérivé <strong>f′(a)</strong>.</p><p class="formula">f′(a) = lim<sub>h → 0</sub> [f(a + h) − f(a)] / h</p></article>
+        <article class="card"><div class="symbol mint" aria-hidden="true">∠</div><h3>L’équation de la tangente</h3><p>La tangente au point d’abscisse <var>a</var> passe par <strong>(a, f(a))</strong>. Son coefficient directeur est <strong>f′(a)</strong>. Si f′(a) = 0, la droite est horizontale.</p><p class="formula">y = f(a) + f′(a)(x − a)</p></article>
+        <article class="card"><div class="symbol peach" aria-hidden="true">±</div><h3>Le signe et les variations</h3><p>Sur un intervalle où <var>f</var> est dérivable, <strong>f′ &gt; 0</strong> donne une fonction strictement croissante, <strong>f′ &lt; 0</strong> une fonction strictement décroissante, et <strong>f′ = 0</strong> partout sur l’intervalle une fonction constante.</p><p class="formula">Signe de f′ → sens de variation de f</p></article>
+      </div>
+      <details class="worked" open>
+        <summary>Exemple guidé · Étudier f(x) = x³ − 3x</summary>
+        <div class="worked-body">
+          <ol>
+            <li><strong>Calculer.</strong> f′(x) = 3x² − 3 = 3(x − 1)(x + 1).</li>
+            <li><strong>Repérer les zéros.</strong> f′(x) = 0 pour x = −1 et x = 1.</li>
+            <li><strong>Lire le signe.</strong> Les deux facteurs ont le même signe à l’extérieur de [−1, 1], et des signes opposés entre −1 et 1.</li>
+            <li><strong>Conclure.</strong> La fonction croît jusqu’à x = −1, décroît de −1 à 1, puis croît à partir de x = 1. Le maximum local vaut 2 et le minimum local vaut −2.</li>
+          </ol>
+          <div class="table-scroll" tabindex="0" aria-label="Tableau de variations défilable">
+            <table>
+              <caption>Tableau de variations de f</caption>
+              <tr><th scope="row">x</th><td>−∞</td><td></td><td>−1</td><td></td><td>1</td><td></td><td>+∞</td></tr>
+              <tr><th scope="row">f′(x)</th><td></td><td>+</td><td>0</td><td>−</td><td>0</td><td>+</td><td></td></tr>
+              <tr><th scope="row">f(x)</th><td>−∞</td><td aria-label="croît">↗</td><td>2</td><td aria-label="décroît">↘</td><td>−2</td><td aria-label="croît">↗</td><td>+∞</td></tr>
+            </table>
+          </div>
+          <p class="note"><strong>À retenir.</strong> Une dérivée nulle en un seul point ne suffit pas à donner un extremum. Par exemple, x³ reste strictement croissante et sa dérivée s’annule en 0.</p>
+        </div>
+      </details>
+      <details class="worked">
+        <summary>Exercice type bac · Étudier g(x) = x³ − 6x² + 9x + 1</summary>
+        <div class="worked-body">
+          <p>Sur ℝ, calcule g′, trouve les intervalles de croissance et de décroissance, puis donne l’équation de la tangente en x = 2.</p>
+          <details class="correction"><summary>Voir la correction</summary><p>g′(x) = 3x² − 12x + 9 = 3(x − 1)(x − 3). g est strictement croissante sur ]−∞, 1] et [3, +∞[, et strictement décroissante sur [1, 3]. Le maximum local vaut g(1) = 5, et le minimum local vaut g(3) = 1. Comme g(2) = 3 et g′(2) = −3, la tangente recherchée est y = 3 − 3(x − 2) = −3x + 9.</p></details>
+        </div>
+      </details>
+    </section>
+
+    <section id="laboratoire" class="section lab-section">
+      <div class="wrap">
+        <p class="eyebrow">Laboratoire</p><h2>Déplace la tangente</h2>
+        <p class="section-intro">Choisis une fonction et déplace le curseur. Essaie de placer le point là où la tangente devient horizontale.</p>
+        <div class="lab-grid">
+          <figure class="lab-figure"><canvas id="lab-graph" role="img" aria-label="Graphique interactif de la fonction et de sa tangente."></canvas><figcaption><span><i></i> Courbe de f</span><span><i></i> Tangente</span></figcaption></figure>
+          <div class="lab-controls">
+            <label for="function">Fonction étudiée</label><select id="function"><option value="cubic">f(x) = x³ − 3x</option><option value="square">f(x) = x²</option><option value="quartic">f(x) = x⁴ − 2x²</option></select>
+            <label class="slider-label" for="point">Abscisse du point <output id="point-value" for="point">1,5</output></label><input id="point" type="range" min="-2.2" max="2.2" step="0.1" value="1.5" aria-describedby="lab-readout">
+            <dl id="lab-readout"><div><dt>Ordonnée f(a)</dt><dd id="height-value">−1,125</dd></div><div><dt>Pente f′(a)</dt><dd id="slope-value">3,75</dd></div></dl>
+            <p class="equation" id="equation"></p><p class="lab-status" id="lab-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="videos" class="section wrap">
+      <p class="eyebrow">Démonstrations</p><h2>Les notions en mouvement</h2>
+      <p class="section-intro">Regarde comment la sécante se rapproche de la tangente, puis suis le changement de signe de la dérivée.</p>
+      <div class="media-grid">
+        <article class="media-card">
+          <div class="media-screen" data-clip="tangente">
+            <canvas role="img" aria-label="Sur la parabole, deux points se rapprochent et la sécante tend vers la tangente."></canvas>
+            <button class="play" type="button" aria-label="Lancer la démonstration de la tangente">▶</button>
+          </div>
+          <div class="media-copy"><h3>De la sécante à la tangente</h3><p>Sur f(x) = x², la pente entre a = 1 et 1 + h vaut 2 + h. Elle tend vers 2 quand h se rapproche de 0.</p></div>
+        </article>
+        <article class="media-card">
+          <div class="media-screen" data-clip="variations">
+            <canvas role="img" aria-label="Un point parcourt la courbe cubique en passant par son maximum et son minimum locaux."></canvas>
+            <button class="play" type="button" aria-label="Lancer la démonstration des variations">▶</button>
+          </div>
+          <div class="media-copy"><h3>Du signe de f′ aux variations</h3><p>Sur f(x) = x³ − 3x, la tangente monte, s’aplatit, descend, s’aplatit à nouveau puis remonte.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="quiz" class="section quiz-section">
+      <div class="wrap quiz-layout">
+        <div><p class="eyebrow">Entraînement</p><h2>À toi de jouer.</h2><p class="section-intro">Cinq questions avec correction immédiate. Tu peux recommencer à tout moment.</p></div>
+        <div class="quiz-card">
+          <p class="quiz-progress" id="question-position"></p><progress id="quiz-progress" value="0" max="5" aria-label="Questions terminées"></progress>
+          <h3 id="question-title" tabindex="-1"></h3><div id="answers" class="answers" role="group" aria-labelledby="question-title"></div>
+          <p id="quiz-feedback" role="status"></p><div class="quiz-actions"><button id="next" type="button" class="button primary" hidden>Question suivante</button><button id="restart" type="button" class="button subtle">Recommencer</button></div>
+          <noscript>Active JavaScript pour utiliser le quiz et le laboratoire.</noscript>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-layout"><a class="brand" href="#accueil"><span class="brand-icon" aria-hidden="true">ƒ</span> Fonction<span class="brand-accent">Lab</span></a><p>Mathématiques · 2e année bac</p><a href="#accueil">Haut de page</a></div></footer>
+</body>
+</html>
