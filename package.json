@@ -1,0 +1,11 @@
+{
+  "name": "fonction-lab",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "preview": "node scripts/preview.mjs",
+    "mail:verify": "node --env-file=.env scripts/verify-mail.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "nodemailer": "^7.0.0" }
+}
